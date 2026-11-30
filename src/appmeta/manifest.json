@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "app.foxanthrope.routine",
+  "name": "Routine",
+  "version": "0.1.0",
+  "api_version": "27.14.0",
+  "description": "The morning and evening routine for children who can't read the time yet: one step at a time, in pictures, with a bar that shrinks.",
+  "author": "Foxanthrope",
+  "heap_size_kib": 256
+}

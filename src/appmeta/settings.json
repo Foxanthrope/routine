@@ -1,0 +1,214 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "language": {
+      "type": "enum",
+      "label": "Language",
+      "default": "en",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "fr",
+          "label": "Francais"
+        },
+        {
+          "value": "es",
+          "label": "Espanol"
+        },
+        {
+          "value": "de",
+          "label": "Deutsch"
+        },
+        {
+          "value": "it",
+          "label": "Italiano"
+        }
+      ]
+    },
+    "child": {
+      "type": "string",
+      "label": "Child's first name (optional), for Bravo Léa!",
+      "default": "",
+      "max_length": 20
+    },
+    "morning_days": {
+      "type": "enum",
+      "label": "Morning routine: on which days",
+      "default": "weekdays",
+      "options": [
+        {
+          "value": "weekdays",
+          "label": "Monday to Friday"
+        },
+        {
+          "value": "no_wed",
+          "label": "Mon, Tue, Thu, Fri (no school on Wednesday)"
+        },
+        {
+          "value": "everyday",
+          "label": "Every day"
+        },
+        {
+          "value": "weekend",
+          "label": "Weekend only"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    "morning_at": {
+      "type": "string",
+      "label": "Morning: leave the house at (e.g. 08:00)",
+      "default": "08:00",
+      "max_length": 5
+    },
+    "morning": {
+      "type": "group",
+      "label": "Morning steps, in English: step | minutes. The bar shows them in its language, with a picture",
+      "fields": {
+        "m1": {
+          "type": "string",
+          "label": "Step 1, e.g. Breakfast | 15",
+          "default": "Breakfast | 15",
+          "max_length": 40
+        },
+        "m2": {
+          "type": "string",
+          "label": "Step 2",
+          "default": "Get dressed | 10",
+          "max_length": 40
+        },
+        "m3": {
+          "type": "string",
+          "label": "Step 3",
+          "default": "Brush teeth | 3",
+          "max_length": 40
+        },
+        "m4": {
+          "type": "string",
+          "label": "Step 4",
+          "default": "Hair | 2",
+          "max_length": 40
+        },
+        "m5": {
+          "type": "string",
+          "label": "Step 5",
+          "default": "Shoes and coat | 5",
+          "max_length": 40
+        },
+        "m6": {
+          "type": "string",
+          "label": "Step 6",
+          "default": "School bag | 2",
+          "max_length": 40
+        },
+        "m7": {
+          "type": "string",
+          "label": "Step 7",
+          "default": "",
+          "max_length": 40
+        },
+        "m8": {
+          "type": "string",
+          "label": "Step 8",
+          "default": "",
+          "max_length": 40
+        }
+      }
+    },
+    "evening_days": {
+      "type": "enum",
+      "label": "Evening routine: on which days",
+      "default": "everyday",
+      "options": [
+        {
+          "value": "everyday",
+          "label": "Every day"
+        },
+        {
+          "value": "school_nights",
+          "label": "Sunday to Thursday (school nights)"
+        },
+        {
+          "value": "weekdays",
+          "label": "Monday to Friday"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    "evening_at": {
+      "type": "string",
+      "label": "Evening: lights out at (e.g. 20:00)",
+      "default": "20:00",
+      "max_length": 5
+    },
+    "evening": {
+      "type": "group",
+      "label": "Evening steps, in English: step | minutes",
+      "fields": {
+        "e1": {
+          "type": "string",
+          "label": "Step 1, e.g. Bath | 15",
+          "default": "Tidy up | 5",
+          "max_length": 40
+        },
+        "e2": {
+          "type": "string",
+          "label": "Step 2",
+          "default": "Bath | 15",
+          "max_length": 40
+        },
+        "e3": {
+          "type": "string",
+          "label": "Step 3",
+          "default": "Pyjamas | 5",
+          "max_length": 40
+        },
+        "e4": {
+          "type": "string",
+          "label": "Step 4",
+          "default": "Brush teeth | 3",
+          "max_length": 40
+        },
+        "e5": {
+          "type": "string",
+          "label": "Step 5",
+          "default": "Toilet | 2",
+          "max_length": 40
+        },
+        "e6": {
+          "type": "string",
+          "label": "Step 6",
+          "default": "Story | 15",
+          "max_length": 40
+        },
+        "e7": {
+          "type": "string",
+          "label": "Step 7",
+          "default": "",
+          "max_length": 40
+        },
+        "e8": {
+          "type": "string",
+          "label": "Step 8",
+          "default": "",
+          "max_length": 40
+        }
+      }
+    },
+    "flash": {
+      "type": "boolean",
+      "label": "Flash the front when a step's time is up",
+      "default": true
+    }
+  }
+}
