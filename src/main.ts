@@ -44,19 +44,19 @@ const BLUE = "#64D2FFFF";
 const GOLD = "#FFCC00FF";
 
 type Kind = "morning" | "evening";
-export interface Step {
+interface Step {
   name: string;
   icon: string;
   min: number;
 }
-export interface Routine {
+interface Routine {
   kind: Kind;
   at: number; // minutes after midnight: leave the house, or lights out
   days: number[]; // 0 = Sunday
   steps: Step[];
 }
 /** A routine running today (kept across a restart). */
-export interface Run {
+interface Run {
   kind: Kind;
   day: number; // local day number (days since 1970)
   deadline: number; // local ms
@@ -92,7 +92,7 @@ const ACCENTS: Record<string, string> = {
   à: "a", â: "a", ä: "a", á: "a", ã: "a", å: "a", ç: "c", é: "e", è: "e", ê: "e", ë: "e", í: "i", ì: "i", î: "i", ï: "i", ñ: "n", ó: "o", ò: "o", ô: "o", ö: "o", õ: "o", ú: "u", ù: "u", û: "u", ü: "u", ý: "y", ÿ: "y", ß: "ss", œ: "oe", æ: "ae",
 };
 /** ASCII for the bar's fonts: settings may hold accents. */
-export function ascii(s: string, max: number): string {
+function ascii(s: string, max: number): string {
   let out = "";
   for (const ch of s) {
     const low = ch.toLowerCase();
@@ -105,7 +105,7 @@ export function ascii(s: string, max: number): string {
   return out.length > max ? out.slice(0, max).trim() : out;
 }
 /** About how many pixels a text takes (the bar's fonts are proportional): errs on the wide side. */
-export function pxWidth(s: string, font: string): number {
+function pxWidth(s: string, font: string): number {
   if (font === "tiny") return s.length * 4;
   const k = font === "small" ? 1 : font === "large" ? 1.55 : font === "bold" ? 1.5 : 1.4;
   let w = 0;
@@ -123,7 +123,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 // --- Time: the bar's local time --------------------------------------------------------------------------------------
 /** "2026-11-30T17:34:12+01:00" -> 60. Null when it doesn't read. */
-export function offsetOf(stamp: unknown): number | null {
+function offsetOf(stamp: unknown): number | null {
   if (typeof stamp !== "string") return null;
   const m = /(Z|([+-])(\d\d):?(\d\d))$/.exec(stamp.trim());
   if (!m) return null;
@@ -137,14 +137,14 @@ function localNow(): number {
 const dayOf = (local: number) => Math.floor(local / 86400000);
 const weekday = (day: number) => (((day + 4) % 7) + 7) % 7; // 1 Jan 1970 was a Thursday
 /** "07:23" from local ms. */
-export function hm(local: number): string {
+function hm(local: number): string {
   const m = Math.floor((((local % 86400000) + 86400000) % 86400000) / MIN);
   return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 }
 
 // --- Settings ----------------------------------------------------------------------------------------------------------
 /** "08:00", "8:05", "8h", "8h05", "0805", "8.05", "20h30" -> minutes after midnight. Null when it isn't a time. */
-export function parseTime(raw: unknown): number | null {
+function parseTime(raw: unknown): number | null {
   if (typeof raw !== "string") return null;
   const s = raw.trim().toLowerCase().replace(/\s+/g, "");
   let m = /^(\d{1,2})(?:[:h.](\d{2})?)?$/.exec(s);
@@ -156,7 +156,7 @@ export function parseTime(raw: unknown): number | null {
   return h < 24 && mi < 60 ? h * 60 + mi : null;
 }
 /** Minutes as people write them: "15", "15 min", "1h", "1h30", "2.5", "90s"... Null when it isn't one. */
-export function parseMinutes(raw: string): number | null {
+function parseMinutes(raw: string): number | null {
   const d = raw.trim().toLowerCase().replace(",", ".");
   let m: RegExpExecArray | null;
   if ((m = /^(\d+)\s*h\s*(\d{1,2})?\s*(?:m|min|mins)?$/.exec(d))) return Number(m[1]) * 60 + Number(m[2] || 0);
@@ -165,7 +165,7 @@ export function parseMinutes(raw: string): number | null {
   return null;
 }
 /** "Breakfast | 15" (or "Breakfast 15") -> the step in the bar's language, with its pictogram. No minutes: 5. */
-export function parseStep(raw: unknown, lang: Lang): Step | null {
+function parseStep(raw: unknown, lang: Lang): Step | null {
   if (typeof raw !== "string" || !raw.trim()) return null;
   let namePart = raw, minPart = "";
   const bar = raw.indexOf("|");
@@ -229,13 +229,13 @@ const usable = (r: Routine) => r.steps.length > 0 && r.days.length > 0;
 /** The deadline of a routine on a day (local ms). */
 const deadlineOn = (r: Routine, day: number) => day * 86400000 + r.at * MIN;
 /** When step i must be done to keep to the plan (local ms): the deadline minus the steps after it. */
-export function stepEnd(r: Routine, deadline: number, i: number): number {
+function stepEnd(r: Routine, deadline: number, i: number): number {
   let after = 0;
   for (let j = i + 1; j < r.steps.length; j++) after += r.steps[j].min;
   return deadline - after * MIN;
 }
 /** The next start of each routine from now: { r, day, start, deadline }, soonest first. */
-export function upcoming(now = localNow()): Array<{ r: Routine; day: number; start: number; deadline: number }> {
+function upcoming(now = localNow()): Array<{ r: Routine; day: number; start: number; deadline: number }> {
   const out: Array<{ r: Routine; day: number; start: number; deadline: number }> = [];
   const today = dayOf(now);
   for (const r of state.routines) {
@@ -261,14 +261,14 @@ function newRun(r: Routine, day: number): Run {
  * When the current step's time is up (local ms): its own minutes from when it began, or the plan's time for it if
  * that comes first (running late). A child who starts early sees "5 min" for a 5-minute step, not the hour to go.
  */
-export function curEnd(run: Run, r: Routine): number {
+function curEnd(run: Run, r: Routine): number {
   const step = r.steps[run.cur];
   const plan = stepEnd(r, run.deadline, run.cur);
   return isFinite(run.began) ? Math.min(plan, run.began + step.min * MIN) : plan;
 }
 const runRoutine = () => (state.run ? routineOf(state.run.kind) : null);
 /** A routine is on screen: running, or just finished and showing "Time to go" until 10 minutes after the deadline. */
-export function live(now = localNow()): boolean {
+function live(now = localNow()): boolean {
   const r = state.run;
   return !!r && !r.stopped && dayOf(now) <= r.day + 1 && dayOf(now) >= r.day - 1 && now < r.deadline + END_MS && !!runRoutine();
 }
@@ -779,7 +779,7 @@ async function checkTime(): Promise<void> {
   }
 }
 
-export function main(): void {
+function main(): void {
   restore();
   let tickTimer: ReturnType<typeof setInterval> | undefined;
   let timeTimer: ReturnType<typeof setInterval> | undefined;
